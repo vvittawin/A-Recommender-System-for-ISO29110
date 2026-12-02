@@ -1,0 +1,26 @@
+{
+  "reasoner": "Pellet 2.3.1 via OWL API 3.4.3",
+  "runAt": "2026-11-17T17:14:00.106768800Z",
+  "consistent": true,
+  "noRules": false,
+  "excludedRules": [],
+  "elapsedMs": 11103,
+  "inferred": {"types": 86, "objectPropertyValues": 1456, "dataPropertyValues": 0},
+  "inputs": {
+    "ontology/ISO29110V2_rev20.ttl": "44e7c799e7a6d3dcee9249c7d69cf12577b19eabc1845c44e96f423bac9b7632"
+  },
+  "rules": [
+    {"label": "BasePracticeOutputWPRule", "enabled": true, "bodyAtoms": 4, "headAtoms": 1},
+    {"label": "ExcludedConditionalWorkProductRule", "enabled": true, "bodyAtoms": 13, "headAtoms": 1},
+    {"label": "GapNotAchievedRule", "enabled": true, "bodyAtoms": 1, "headAtoms": 1},
+    {"label": "GapPartiallyAchievedRule", "enabled": true, "bodyAtoms": 1, "headAtoms": 1},
+    {"label": "RatingCompletelyAchievedRule", "enabled": true, "bodyAtoms": 3, "headAtoms": 1},
+    {"label": "RatingLargelyAchievedRule", "enabled": true, "bodyAtoms": 4, "headAtoms": 1},
+    {"label": "RatingNotAchievedRule", "enabled": true, "bodyAtoms": 3, "headAtoms": 1},
+    {"label": "RatingPartiallyAchievedRule", "enabled": true, "bodyAtoms": 4, "headAtoms": 1},
+    {"label": "RecommendBasePracticeRule", "enabled": true, "bodyAtoms": 4, "headAtoms": 1},
+    {"label": "RecommendOutcomeRule", "enabled": true, "bodyAtoms": 7, "headAtoms": 1},
+    {"label": "RecommendTaskForExternalInputRule", "enabled": true, "bodyAtoms": 8, "headAtoms": 1},
+    {"label": "RecommendTaskRule", "enabled": true, "bodyAtoms": 6, "headAtoms": 1}
+  ]
+}

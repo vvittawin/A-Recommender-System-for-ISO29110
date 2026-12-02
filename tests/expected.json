@@ -1,0 +1,842 @@
+{
+  "_sources": {
+    "templates": "08_Revisions/2026-11-04_Round6_QueryTemplates/eval_templates.tsv (returned_units) and cq_parameters.json",
+    "Q33": "rev09: 135 + WPC.22.11, WPC.22.12",
+    "scenarios": "2026-11-18: rev20 (08_Revisions/2026-11-18_Round22_OutcomeIndicator) = rev19 (Round21: baseline sub-item outputs of SI.2.7/SI.3.8/SI.4.7) + isWorkProductIndicatorOf (29110-3-1 B.4.2) with RecommendOutcomeRule limited to it; recommendations and counts from the rev20 Pellet output (update_expected.py). Before: 08_Revisions/2026-11-15_Round16_S4, 2026-11-16_Round17_R8Delivery and 2026-11-16_Round18_Cleanup (rev18 = rev17 with data cleaned, same inferred facts; rev17 = rev16 with ExcludedConditionalWorkProductRule limited to task notes that mention the delivery instructions; inferred facts identical to rev16) (rev16 = rev14 + case scenario S4 = ENT.07/PJ.07 with all 23 work products assessed; S1-S3 = PJ.04-PJ.06 unchanged; S4 holds the data of PJ.01 in rev15, renamed). Counts and recommendations = Pellet inferred facts; process scores = independent Python computation of q1-q3 v3 (_tools/scenario_results.py)",
+    "scoreModes": "2026-11-16: processScoresAssessed (q1-q3-*-assessed.rq: only results with a percentage) and coverage (assessed / Not applicable / not assessed work products) from the independent Python computation 08_Revisions/_tools/score_modes.py on rev17 + inferred_rev17.nt (its mode \"all\" equals processScores)",
+    "wpScores": "2026-11-17 (D8): work product scores of mode \"all\" (q1-work-product-score-v3.rq; Not applicable results left out, a WP with only N/A results has no score = null) from 08_Revisions/_tools/score_modes.py on rev18 + inferred_rev18.nt -> 2026-11-17_Round19_ScoreNA/score_modes_rev18_D8.json"
+  },
+  "reasoning": {
+    "R1 GapResult": {
+      "sparql": "PREFIX iso: <http://www.semanticweb.org/mrwit/ontologies/2026/3/ISO29110V2#>\nSELECT (COUNT(DISTINCT ?x) AS ?n) WHERE {\nGRAPH <urn:iso29110:graph:inferred> { ?x a iso:GapResult }\n}",
+      "expected": 86
+    },
+    "S1 PJ.04 tasks": {
+      "sparql": "PREFIX iso: <http://www.semanticweb.org/mrwit/ontologies/2026/3/ISO29110V2#>\nSELECT (COUNT(DISTINCT ?x) AS ?n) WHERE {\n?ae iso:responsibleFor iso:PJ.04 . GRAPH <urn:iso29110:graph:inferred> { ?ae iso:recommendTask ?x }\n}",
+      "expected": 15
+    },
+    "S1 PJ.04 BPs": {
+      "sparql": "PREFIX iso: <http://www.semanticweb.org/mrwit/ontologies/2026/3/ISO29110V2#>\nSELECT (COUNT(DISTINCT ?x) AS ?n) WHERE {\n?ae iso:responsibleFor iso:PJ.04 . GRAPH <urn:iso29110:graph:inferred> { ?ae iso:recommendBasePractice ?x }\n}",
+      "expected": 11
+    },
+    "S1 PJ.04 outcomes": {
+      "sparql": "PREFIX iso: <http://www.semanticweb.org/mrwit/ontologies/2026/3/ISO29110V2#>\nSELECT (COUNT(DISTINCT ?x) AS ?n) WHERE {\n?ae iso:responsibleFor iso:PJ.04 . GRAPH <urn:iso29110:graph:inferred> { ?ae iso:recommendOutcome ?x }\n}",
+      "expected": 5
+    },
+    "S2 PJ.05 tasks": {
+      "sparql": "PREFIX iso: <http://www.semanticweb.org/mrwit/ontologies/2026/3/ISO29110V2#>\nSELECT (COUNT(DISTINCT ?x) AS ?n) WHERE {\n?ae iso:responsibleFor iso:PJ.05 . GRAPH <urn:iso29110:graph:inferred> { ?ae iso:recommendTask ?x }\n}",
+      "expected": 26
+    },
+    "S2 PJ.05 BPs": {
+      "sparql": "PREFIX iso: <http://www.semanticweb.org/mrwit/ontologies/2026/3/ISO29110V2#>\nSELECT (COUNT(DISTINCT ?x) AS ?n) WHERE {\n?ae iso:responsibleFor iso:PJ.05 . GRAPH <urn:iso29110:graph:inferred> { ?ae iso:recommendBasePractice ?x }\n}",
+      "expected": 35
+    },
+    "S2 PJ.05 outcomes": {
+      "sparql": "PREFIX iso: <http://www.semanticweb.org/mrwit/ontologies/2026/3/ISO29110V2#>\nSELECT (COUNT(DISTINCT ?x) AS ?n) WHERE {\n?ae iso:responsibleFor iso:PJ.05 . GRAPH <urn:iso29110:graph:inferred> { ?ae iso:recommendOutcome ?x }\n}",
+      "expected": 17
+    },
+    "S3 PJ.06 tasks": {
+      "sparql": "PREFIX iso: <http://www.semanticweb.org/mrwit/ontologies/2026/3/ISO29110V2#>\nSELECT (COUNT(DISTINCT ?x) AS ?n) WHERE {\n?ae iso:responsibleFor iso:PJ.06 . GRAPH <urn:iso29110:graph:inferred> { ?ae iso:recommendTask ?x }\n}",
+      "expected": 17
+    },
+    "S3 PJ.06 BPs": {
+      "sparql": "PREFIX iso: <http://www.semanticweb.org/mrwit/ontologies/2026/3/ISO29110V2#>\nSELECT (COUNT(DISTINCT ?x) AS ?n) WHERE {\n?ae iso:responsibleFor iso:PJ.06 . GRAPH <urn:iso29110:graph:inferred> { ?ae iso:recommendBasePractice ?x }\n}",
+      "expected": 19
+    },
+    "S3 PJ.06 outcomes": {
+      "sparql": "PREFIX iso: <http://www.semanticweb.org/mrwit/ontologies/2026/3/ISO29110V2#>\nSELECT (COUNT(DISTINCT ?x) AS ?n) WHERE {\n?ae iso:responsibleFor iso:PJ.06 . GRAPH <urn:iso29110:graph:inferred> { ?ae iso:recommendOutcome ?x }\n}",
+      "expected": 9
+    },
+    "S4 PJ.07 tasks": {
+      "sparql": "PREFIX iso: <http://www.semanticweb.org/mrwit/ontologies/2026/3/ISO29110V2#>\nSELECT (COUNT(DISTINCT ?x) AS ?n) WHERE {\n?ae iso:responsibleFor iso:PJ.07 . GRAPH <urn:iso29110:graph:inferred> { ?ae iso:recommendTask ?x }\n}",
+      "expected": 19
+    },
+    "S4 PJ.07 BPs": {
+      "sparql": "PREFIX iso: <http://www.semanticweb.org/mrwit/ontologies/2026/3/ISO29110V2#>\nSELECT (COUNT(DISTINCT ?x) AS ?n) WHERE {\n?ae iso:responsibleFor iso:PJ.07 . GRAPH <urn:iso29110:graph:inferred> { ?ae iso:recommendBasePractice ?x }\n}",
+      "expected": 30
+    },
+    "S4 PJ.07 outcomes": {
+      "sparql": "PREFIX iso: <http://www.semanticweb.org/mrwit/ontologies/2026/3/ISO29110V2#>\nSELECT (COUNT(DISTINCT ?x) AS ?n) WHERE {\n?ae iso:responsibleFor iso:PJ.07 . GRAPH <urn:iso29110:graph:inferred> { ?ae iso:recommendOutcome ?x }\n}",
+      "expected": 16
+    },
+    "S4 PJ.07 no Not_applicable": {
+      "sparql": "PREFIX iso: <http://www.semanticweb.org/mrwit/ontologies/2026/3/ISO29110V2#>\nSELECT (COUNT(DISTINCT ?x) AS ?n) WHERE {\n?ae iso:responsibleFor iso:PJ.07 ; iso:hasAssessmentResult ?x . GRAPH <urn:iso29110:graph:inferred> { ?x iso:hasDegreeAchievement iso:Not_applicable }\n}",
+      "expected": 0
+    },
+    "R8 PJ.04 Not_applicable": {
+      "sparql": "PREFIX iso: <http://www.semanticweb.org/mrwit/ontologies/2026/3/ISO29110V2#>\nSELECT (COUNT(DISTINCT ?x) AS ?n) WHERE {\n?ae iso:responsibleFor iso:PJ.04 ; iso:hasAssessmentResult ?x . GRAPH <urn:iso29110:graph:inferred> { ?x iso:hasDegreeAchievement iso:Not_applicable }\n}",
+      "expected": 20
+    },
+    "R10 AE.PJ04.WP02 tasks": {
+      "sparql": "PREFIX iso: <http://www.semanticweb.org/mrwit/ontologies/2026/3/ISO29110V2#>\nSELECT (COUNT(DISTINCT ?x) AS ?n) WHERE {\nGRAPH <urn:iso29110:graph:inferred> { iso:AE.PJ04.WP02 iso:recommendTask ?x }\n}",
+      "expected": 7
+    },
+    "no recommendRole (rev08)": {
+      "expected": 0,
+      "sparql": "PREFIX iso: <http://www.semanticweb.org/mrwit/ontologies/2026/3/ISO29110V2#> SELECT (COUNT(*) AS ?n) WHERE { GRAPH <urn:iso29110:graph:inferred> { ?ae iso:recommendRole ?x } }"
+    }
+  },
+  "processScores": {
+    "PJ.04": {
+      "PM": 0.6067,
+      "SI": 0.0853
+    },
+    "PJ.05": {
+      "PM": 0.796,
+      "SI": 0.299
+    },
+    "PJ.06": {
+      "PM": 0.8846,
+      "SI": 0.6713
+    },
+    "PJ.07": {
+      "PM": 0.9307,
+      "SI": 0.8528
+    }
+  },
+  "processScoresAssessed": {
+    "PJ.04": {
+      "PM": 0.8916,
+      "SI": 1.0
+    },
+    "PJ.05": {
+      "PM": 0.8929,
+      "SI": 0.6439
+    },
+    "PJ.06": {
+      "PM": 1.0,
+      "SI": 0.6835
+    },
+    "PJ.07": {
+      "PM": 0.9307,
+      "SI": 0.8528
+    }
+  },
+  "coverage": {
+    "PJ.04": {
+      "workProducts": 23,
+      "assessed": 6,
+      "notApplicable": [
+        "WP.08",
+        "WP.18"
+      ],
+      "notAssessed": [
+        "WP.01",
+        "WP.03",
+        "WP.04",
+        "WP.06",
+        "WP.09",
+        "WP.12",
+        "WP.13",
+        "WP.14",
+        "WP.15",
+        "WP.16",
+        "WP.17",
+        "WP.19",
+        "WP.20",
+        "WP.21",
+        "WP.22"
+      ],
+      "items": 178,
+      "itemsAssessed": 52,
+      "itemsNotApplicable": 20,
+      "itemsNotAssessed": 106
+    },
+    "PJ.05": {
+      "workProducts": 23,
+      "assessed": 12,
+      "notApplicable": [],
+      "notAssessed": [
+        "WP.01",
+        "WP.04",
+        "WP.06",
+        "WP.08",
+        "WP.09",
+        "WP.12",
+        "WP.14",
+        "WP.15",
+        "WP.16",
+        "WP.19",
+        "WP.20"
+      ],
+      "items": 178,
+      "itemsAssessed": 105,
+      "itemsNotApplicable": 0,
+      "itemsNotAssessed": 73
+    },
+    "PJ.06": {
+      "workProducts": 23,
+      "assessed": 18,
+      "notApplicable": [],
+      "notAssessed": [
+        "WP.01",
+        "WP.04",
+        "WP.06",
+        "WP.09",
+        "WP.12"
+      ],
+      "items": 178,
+      "itemsAssessed": 153,
+      "itemsNotApplicable": 0,
+      "itemsNotAssessed": 25
+    },
+    "PJ.07": {
+      "workProducts": 23,
+      "assessed": 23,
+      "notApplicable": [],
+      "notAssessed": [],
+      "items": 178,
+      "itemsAssessed": 178,
+      "itemsNotApplicable": 0,
+      "itemsNotAssessed": 0
+    }
+  },
+  "recommendations": {
+    "AE.PJ04.WP02": {
+      "tasks": [
+        "PM.1.1",
+        "PM.1.12",
+        "PM.1.16",
+        "PM.1.2",
+        "PM.1.3",
+        "PM.1.5",
+        "SI.2.2"
+      ],
+      "basePractices": [
+        "PM.BP1",
+        "PM.BP3",
+        "PM.BP4",
+        "PM.BP5",
+        "PM.BP6",
+        "PM.BP7",
+        "PM.BP8"
+      ],
+      "outcomes": [
+        "PM.PO.01",
+        "PM.PO.02"
+      ]
+    },
+    "AE.PJ04.WP05": {
+      "tasks": [
+        "SI.1.2"
+      ],
+      "basePractices": [],
+      "outcomes": []
+    },
+    "AE.PJ04.WP11": {
+      "tasks": [
+        "PM.1.15",
+        "PM.1.16",
+        "PM.2.7",
+        "PM.4.2",
+        "SI.3.8",
+        "SI.4.7",
+        "SI.5.11",
+        "SI.6.5"
+      ],
+      "basePractices": [
+        "PM.BP10",
+        "PM.BP15",
+        "PM.BP26",
+        "PM.BP27"
+      ],
+      "outcomes": [
+        "PM.PO.04",
+        "PM.PO.10",
+        "PM.PO.11"
+      ]
+    },
+    "AE.PJ05.WP03": {
+      "tasks": [
+        "PM.2.2",
+        "PM.2.3",
+        "PM.2.5",
+        "PM.3.3",
+        "SI.2.3",
+        "SI.2.4",
+        "SI.2.6",
+        "SI.3.4"
+      ],
+      "basePractices": [
+        "PM.BP17",
+        "PM.BP18",
+        "PM.BP19",
+        "PM.BP20",
+        "PM.BP21",
+        "PM.BP24",
+        "PM.BP26",
+        "PM.BP9",
+        "SI.BP1",
+        "SI.BP2",
+        "SI.BP5",
+        "SI.BP6"
+      ],
+      "outcomes": [
+        "PM.PO.07",
+        "PM.PO.08",
+        "PM.PO.09",
+        "PM.PO.13",
+        "SI.PO.17",
+        "SI.PO.21"
+      ]
+    },
+    "AE.PJ05.WP13": {
+      "tasks": [
+        "SI.2.2",
+        "SI.2.3",
+        "SI.2.4",
+        "SI.2.7",
+        "SI.3.2"
+      ],
+      "basePractices": [
+        "SI.BP1",
+        "SI.BP10",
+        "SI.BP14",
+        "SI.BP15",
+        "SI.BP16",
+        "SI.BP19",
+        "SI.BP2",
+        "SI.BP3",
+        "SI.BP4",
+        "SI.BP6",
+        "SI.BP9"
+      ],
+      "outcomes": [
+        "SI.PO.16",
+        "SI.PO.17",
+        "SI.PO.18",
+        "SI.PO.19",
+        "SI.PO.21",
+        "SI.PO.25",
+        "SI.PO.26"
+      ]
+    },
+    "AE.PJ05.WP17": {
+      "tasks": [
+        "PM.4.1",
+        "SI.2.7",
+        "SI.4.7",
+        "SI.6.4",
+        "SI.6.5",
+        "SI.6.6"
+      ],
+      "basePractices": [
+        "PM.BP25",
+        "PM.BP26",
+        "PM.BP27",
+        "PM.BP9",
+        "SI.BP10",
+        "SI.BP14",
+        "SI.BP15",
+        "SI.BP19",
+        "SI.BP20",
+        "SI.BP21",
+        "SI.BP22",
+        "SI.BP23",
+        "SI.BP4",
+        "SI.BP5",
+        "SI.BP9"
+      ],
+      "outcomes": [
+        "PM.PO.07",
+        "PM.PO.10",
+        "PM.PO.11",
+        "PM.PO.15",
+        "SI.PO.19",
+        "SI.PO.26",
+        "SI.PO.28"
+      ]
+    },
+    "AE.PJ05.WP18": {
+      "tasks": [
+        "SI.2.5",
+        "SI.2.6",
+        "SI.2.7",
+        "SI.5.10",
+        "SI.5.11",
+        "SI.5.9"
+      ],
+      "basePractices": [],
+      "outcomes": []
+    },
+    "AE.PJ05.WP21": {
+      "tasks": [
+        "SI.2.6",
+        "SI.2.7",
+        "SI.3.2",
+        "SI.3.3",
+        "SI.3.4",
+        "SI.3.6",
+        "SI.3.7",
+        "SI.3.8",
+        "SI.4.6",
+        "SI.4.7",
+        "SI.5.11",
+        "SI.5.6"
+      ],
+      "basePractices": [
+        "SI.BP10",
+        "SI.BP11",
+        "SI.BP12",
+        "SI.BP14",
+        "SI.BP15",
+        "SI.BP16",
+        "SI.BP17",
+        "SI.BP18",
+        "SI.BP19",
+        "SI.BP20",
+        "SI.BP21",
+        "SI.BP22",
+        "SI.BP23",
+        "SI.BP5",
+        "SI.BP7",
+        "SI.BP8",
+        "SI.BP9"
+      ],
+      "outcomes": [
+        "SI.PO.22",
+        "SI.PO.25",
+        "SI.PO.26",
+        "SI.PO.27",
+        "SI.PO.28"
+      ]
+    },
+    "AE.PJ05.WP22": {
+      "tasks": [
+        "SI.2.4"
+      ],
+      "basePractices": [
+        "PM.BP14",
+        "PM.BP2",
+        "PM.BP22",
+        "SI.BP3"
+      ],
+      "outcomes": [
+        "SI.PO.18"
+      ]
+    },
+    "AE.PJ06.WP08": {
+      "tasks": [
+        "SI.5.11",
+        "SI.5.7",
+        "SI.5.8"
+      ],
+      "basePractices": [],
+      "outcomes": []
+    },
+    "AE.PJ06.WP14": {
+      "tasks": [
+        "SI.5.11",
+        "SI.5.3",
+        "SI.5.4",
+        "SI.5.5"
+      ],
+      "basePractices": [
+        "SI.BP10",
+        "SI.BP14",
+        "SI.BP15",
+        "SI.BP16",
+        "SI.BP17",
+        "SI.BP18",
+        "SI.BP19",
+        "SI.BP20",
+        "SI.BP21",
+        "SI.BP22",
+        "SI.BP23",
+        "SI.BP5",
+        "SI.BP7",
+        "SI.BP8",
+        "SI.BP9"
+      ],
+      "outcomes": [
+        "SI.PO.24",
+        "SI.PO.25",
+        "SI.PO.26",
+        "SI.PO.27",
+        "SI.PO.28"
+      ]
+    },
+    "AE.PJ06.WP15": {
+      "tasks": [
+        "SI.4.3",
+        "SI.4.5",
+        "SI.4.7"
+      ],
+      "basePractices": [
+        "SI.BP10",
+        "SI.BP11",
+        "SI.BP12",
+        "SI.BP13",
+        "SI.BP14",
+        "SI.BP15",
+        "SI.BP16",
+        "SI.BP17",
+        "SI.BP19",
+        "SI.BP20",
+        "SI.BP21",
+        "SI.BP22",
+        "SI.BP23",
+        "SI.BP5",
+        "SI.BP7",
+        "SI.BP8",
+        "SI.BP9"
+      ],
+      "outcomes": [
+        "SI.PO.22",
+        "SI.PO.23",
+        "SI.PO.25",
+        "SI.PO.26",
+        "SI.PO.28"
+      ]
+    },
+    "AE.PJ06.WP16": {
+      "tasks": [
+        "SI.3.3",
+        "SI.3.4",
+        "SI.3.8",
+        "SI.4.2"
+      ],
+      "basePractices": [
+        "SI.BP10",
+        "SI.BP11",
+        "SI.BP12",
+        "SI.BP14",
+        "SI.BP15",
+        "SI.BP16",
+        "SI.BP17",
+        "SI.BP19",
+        "SI.BP20",
+        "SI.BP21",
+        "SI.BP22",
+        "SI.BP23",
+        "SI.BP5",
+        "SI.BP6",
+        "SI.BP7",
+        "SI.BP8",
+        "SI.BP9"
+      ],
+      "outcomes": [
+        "SI.PO.20",
+        "SI.PO.21",
+        "SI.PO.22",
+        "SI.PO.25",
+        "SI.PO.26",
+        "SI.PO.28"
+      ]
+    },
+    "AE.PJ06.WP19": {
+      "tasks": [
+        "SI.3.5",
+        "SI.3.7",
+        "SI.3.8",
+        "SI.4.4",
+        "SI.5.11",
+        "SI.5.2"
+      ],
+      "basePractices": [
+        "SI.BP16",
+        "SI.BP17",
+        "SI.BP18",
+        "SI.BP20",
+        "SI.BP21",
+        "SI.BP22",
+        "SI.BP23",
+        "SI.BP7",
+        "SI.BP8",
+        "SI.BP9"
+      ],
+      "outcomes": [
+        "SI.PO.25",
+        "SI.PO.27",
+        "SI.PO.28"
+      ]
+    },
+    "AE.PJ06.WP20": {
+      "tasks": [
+        "SI.5.11",
+        "SI.5.4",
+        "SI.5.5"
+      ],
+      "basePractices": [
+        "SI.BP16",
+        "SI.BP17",
+        "SI.BP18",
+        "SI.BP20",
+        "SI.BP21",
+        "SI.BP22",
+        "SI.BP23",
+        "SI.BP7",
+        "SI.BP8",
+        "SI.BP9"
+      ],
+      "outcomes": [
+        "SI.PO.25",
+        "SI.PO.27",
+        "SI.PO.28"
+      ]
+    },
+    "AE.PJ07.WP03": {
+      "tasks": [
+        "PM.2.2",
+        "PM.2.3",
+        "PM.2.5",
+        "PM.3.3",
+        "SI.2.3",
+        "SI.2.4",
+        "SI.2.6",
+        "SI.3.4"
+      ],
+      "basePractices": [
+        "PM.BP17",
+        "PM.BP18",
+        "PM.BP19",
+        "PM.BP20",
+        "PM.BP21",
+        "PM.BP24",
+        "PM.BP26",
+        "PM.BP9",
+        "SI.BP1",
+        "SI.BP2",
+        "SI.BP5",
+        "SI.BP6"
+      ],
+      "outcomes": [
+        "PM.PO.07",
+        "PM.PO.08",
+        "PM.PO.09",
+        "PM.PO.13",
+        "SI.PO.17",
+        "SI.PO.21"
+      ]
+    },
+    "AE.PJ07.WP13": {
+      "tasks": [
+        "SI.2.2",
+        "SI.2.3",
+        "SI.2.4",
+        "SI.2.7",
+        "SI.3.2"
+      ],
+      "basePractices": [
+        "SI.BP1",
+        "SI.BP10",
+        "SI.BP14",
+        "SI.BP15",
+        "SI.BP16",
+        "SI.BP19",
+        "SI.BP2",
+        "SI.BP3",
+        "SI.BP4",
+        "SI.BP6",
+        "SI.BP9"
+      ],
+      "outcomes": [
+        "SI.PO.16",
+        "SI.PO.17",
+        "SI.PO.18",
+        "SI.PO.19",
+        "SI.PO.21",
+        "SI.PO.25",
+        "SI.PO.26"
+      ]
+    },
+    "AE.PJ07.WP17": {
+      "tasks": [
+        "PM.4.1",
+        "SI.2.7",
+        "SI.4.7",
+        "SI.6.4",
+        "SI.6.5",
+        "SI.6.6"
+      ],
+      "basePractices": [
+        "PM.BP25",
+        "PM.BP26",
+        "PM.BP27",
+        "PM.BP9",
+        "SI.BP10",
+        "SI.BP14",
+        "SI.BP15",
+        "SI.BP19",
+        "SI.BP20",
+        "SI.BP21",
+        "SI.BP22",
+        "SI.BP23",
+        "SI.BP4",
+        "SI.BP5",
+        "SI.BP9"
+      ],
+      "outcomes": [
+        "PM.PO.07",
+        "PM.PO.10",
+        "PM.PO.11",
+        "PM.PO.15",
+        "SI.PO.19",
+        "SI.PO.26",
+        "SI.PO.28"
+      ]
+    },
+    "AE.PJ07.WP20": {
+      "tasks": [
+        "SI.5.11",
+        "SI.5.4",
+        "SI.5.5"
+      ],
+      "basePractices": [
+        "SI.BP16",
+        "SI.BP17",
+        "SI.BP18",
+        "SI.BP20",
+        "SI.BP21",
+        "SI.BP22",
+        "SI.BP23",
+        "SI.BP7",
+        "SI.BP8",
+        "SI.BP9"
+      ],
+      "outcomes": [
+        "SI.PO.25",
+        "SI.PO.27",
+        "SI.PO.28"
+      ]
+    }
+  },
+  "templates": {
+    "Q1": "PM.1.9",
+    "Q2": "PM.1.12 SI.1.1",
+    "Q3": "PM.4.1 PM.4.2 SI.6.6",
+    "Q4": "PM.1.13 SI.1.1",
+    "Q5": "SI.1.2 SI.5.2",
+    "Q6": "PM.2.2 PM.2.3 PM.2.5 PM.3.3 SI.2.3",
+    "Q7": "SI.2.4",
+    "Q8": "SI.2.7 SI.3.2",
+    "Q9": "SI.4.2",
+    "Q10": "SI.3.7 SI.BP8",
+    "Q11": "SI.2.6 SI.3.3 SI.3.4 SI.3.6 SI.4.6 SI.5.6",
+    "Q12": "SI.4.2",
+    "Q13": "SI.3.4 SI.4.6",
+    "Q14": "SI.4.1",
+    "Q15": "SI.4.4 SI.4.5 SI.5.4",
+    "Q16": "SI.5.1",
+    "Q17": "SI.4.5",
+    "Q18": "SI.4.5 SI.5.5",
+    "Q19": "PM.2.1 PM.3.1",
+    "Q20": "SI.5.2",
+    "Q21": "SI.3.7 SI.5.4",
+    "Q22": "SI.5.4",
+    "Q23": "SI.5.11 SI.5.5",
+    "Q24": "SI.3.7",
+    "Q25": "SI.5.7",
+    "Q26": "SI.5.8",
+    "Q27": "SI.5.9",
+    "Q28": "SI.5.10",
+    "Q29": "PM.1.12 PM.1.2 SI.6.6",
+    "Q30": "SI.6.6",
+    "Q31": "PM.1.15 SI.6.4",
+    "Q32": "SI.6.2 SI.6.3 SI.6.4",
+    "Q33": "137 WP-WPC pairs",
+    "Q34": "PM.1.10 PM.1.15 PM.2.6 PM.2.7"
+  },
+  "wpScores": {
+    "PJ.04": {
+      "WP.01": 0.0,
+      "WP.02": 0.46,
+      "WP.03": 0.0,
+      "WP.04": 0.0,
+      "WP.05": 0.3,
+      "WP.06": 0.0,
+      "WP.07": 1.0,
+      "WP.08": null,
+      "WP.09": 0.0,
+      "WP.10": 1.0,
+      "WP.11": 0.4818,
+      "WP.12": 0.0,
+      "WP.13": 0.0,
+      "WP.14": 0.0,
+      "WP.15": 0.0,
+      "WP.16": 0.0,
+      "WP.17": 0.0,
+      "WP.18": null,
+      "WP.19": 0.0,
+      "WP.20": 0.0,
+      "WP.21": 0.0,
+      "WP.22": 0.0,
+      "WP.23": 1.0
+    },
+    "PJ.05": {
+      "WP.01": 0.0,
+      "WP.02": 1.0,
+      "WP.03": 0.5,
+      "WP.04": 0.0,
+      "WP.05": 1.0,
+      "WP.06": 0.0,
+      "WP.07": 1.0,
+      "WP.08": 0.0,
+      "WP.09": 0.0,
+      "WP.10": 1.0,
+      "WP.11": 1.0,
+      "WP.12": 0.0,
+      "WP.13": 0.5,
+      "WP.14": 0.0,
+      "WP.15": 0.0,
+      "WP.16": 0.0,
+      "WP.17": 0.53,
+      "WP.18": 0.53,
+      "WP.19": 0.0,
+      "WP.20": 0.0,
+      "WP.21": 0.65,
+      "WP.22": 0.4818,
+      "WP.23": 1.0
+    },
+    "PJ.06": {
+      "WP.01": 0.0,
+      "WP.02": 1.0,
+      "WP.03": 1.0,
+      "WP.04": 0.0,
+      "WP.05": 1.0,
+      "WP.06": 0.0,
+      "WP.07": 1.0,
+      "WP.08": 0.53,
+      "WP.09": 0.0,
+      "WP.10": 1.0,
+      "WP.11": 1.0,
+      "WP.12": 0.0,
+      "WP.13": 1.0,
+      "WP.14": 0.3,
+      "WP.15": 0.3,
+      "WP.16": 0.4846,
+      "WP.17": 1.0,
+      "WP.18": 1.0,
+      "WP.19": 0.4867,
+      "WP.20": 0.5,
+      "WP.21": 1.0,
+      "WP.22": 1.0,
+      "WP.23": 1.0
+    },
+    "PJ.07": {
+      "WP.01": 1.0,
+      "WP.02": 1.0,
+      "WP.03": 0.5,
+      "WP.04": 1.0,
+      "WP.05": 1.0,
+      "WP.06": 1.0,
+      "WP.07": 1.0,
+      "WP.08": 1.0,
+      "WP.09": 1.0,
+      "WP.10": 1.0,
+      "WP.11": 1.0,
+      "WP.12": 1.0,
+      "WP.13": 0.5,
+      "WP.14": 1.0,
+      "WP.15": 1.0,
+      "WP.16": 1.0,
+      "WP.17": 0.53,
+      "WP.18": 1.0,
+      "WP.19": 1.0,
+      "WP.20": 0.5,
+      "WP.21": 1.0,
+      "WP.22": 1.0,
+      "WP.23": 1.0
+    }
+  }
+}

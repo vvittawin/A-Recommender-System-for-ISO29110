@@ -1,0 +1,345 @@
+{
+ "Q1": {
+  "question": "What criteria are used to select risk topics for project risk analysis?",
+  "request": {
+   "kwAll": [
+    "risk",
+    "identify"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q2": {
+  "question": "As a PM, how does the team know project details, specifically deliverables?",
+  "request": {
+   "kwAll": [
+    "project plan"
+   ],
+   "kwAny": [
+    "work team",
+    "deliverables"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q3": {
+  "question": "As a PM, what is the process for customer acceptance and project closure?",
+  "request": {
+   "kwAny": [
+    "acceptance record",
+    "according to delivery instructions"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q4": {
+  "question": "As an SA, how is the project plan reviewed with the PM?",
+  "request": {
+   "role": "Technical leader",
+   "kwAll": [
+    "project plan"
+   ],
+   "kwAny": [
+    "verify",
+    "review"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q5": {
+  "question": "As an SA, how is it ensured that the team understands the development environment setup?",
+  "request": {
+   "kwAll": [
+    "environment"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q6": {
+  "question": "As an SA, what is the process for updating the SRS document?",
+  "request": {
+   "kwAny": [
+    "change request",
+    "changes to requirements"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q7": {
+  "question": "How is it ensured that the Requirement Spec matches customer needs and is accepted?",
+  "request": {
+   "workProduct": "Requirement Specification",
+   "state": "Approved",
+   "kwAll": [
+    "validate"
+   ]
+  },
+  "answeredBy": "workProductStatus"
+ },
+ "Q8": {
+  "question": "As an SA, how is the baselined version prepared for the design phase?",
+  "request": {
+   "kwAny": [
+    "specification baseline",
+    "review the software requirement specification"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q9": {
+  "question": "As an SA, how is it ensured that the team understands the system design as planned?",
+  "request": {
+   "kwAll": [
+    "review the software design"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q10": {
+  "question": "How does Testing ensure the test plan matches the Req Spec / SW Design?",
+  "request": {
+   "workProduct": "Test Cases and Test Procedures",
+   "state": "Approved",
+   "kwAll": [
+    "verify"
+   ]
+  },
+  "answeredBy": "workProductStatus"
+ },
+ "Q11": {
+  "question": "As an SA, how is the Traceability Record updated if requirements change?",
+  "request": {
+   "kwAny": [
+    "update the traceability record",
+    "generate the traceability record",
+    "traceability record contains"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q12": {
+  "question": "How does Dev know which system functions to design and develop?",
+  "request": {
+   "role": "Programmer",
+   "kwAll": [
+    "review",
+    "software design"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q13": {
+  "question": "How do SA or Dev know the system design fully covers the requirements?",
+  "request": {
+   "kwAny": [
+    "requirements and the software design",
+    "software components to the traceability"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q14": {
+  "question": "As a Programmer, how does the team know what is being developed and when it is finished?",
+  "request": {
+   "activity": "Software construction",
+   "kwAll": [
+    "assign tasks"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q15": {
+  "question": "As a developer, how is it known that the program is fully tested and displays correctly?",
+  "request": {
+   "role": "Programmer",
+   "kwAny": [
+    "unit test cases",
+    "software integration tests"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q16": {
+  "question": "How is one informed of their duty to perform system testing?",
+  "request": {
+   "activity": "Software integration and tests",
+   "kwAll": [
+    "assign tasks"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q17": {
+  "question": "How is it known that the program functions correctly?",
+  "request": {
+   "role": "Programmer",
+   "kwAll": [
+    "execute the unit test"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q18": {
+  "question": "As a Programmer, how are bugs identified and what is the fix process?",
+  "request": {
+   "role": "Programmer",
+   "kwAll": [
+    "correct the defects"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q19": {
+  "question": "How is it known if delivery is on schedule according to the plan?",
+  "request": {
+   "kwAny": [
+    "progress with respect to the project plan",
+    "monitor the project plan"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q20": {
+  "question": "As a Tester, how is the system testing methodology understood?",
+  "request": {
+   "kwAll": [
+    "review the test cases"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q21": {
+  "question": "How is the system tested against requirements and how is accuracy verified?",
+  "request": {
+   "kwAny": [
+    "perform software integration tests",
+    "consistency among requirement"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q22": {
+  "question": "How is the Test Report prepared according to requirements?",
+  "request": {
+   "kwAll": [
+    "perform software integration tests"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q23": {
+  "question": "How is it known that a software version has had its bugs fixed?",
+  "request": {
+   "kwAny": [
+    "until defects are corrected",
+    "software work products to the baseline"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q24": {
+  "question": "As a Tester, how is the consistency between Test Case, Software Design, and User Req known?",
+  "request": {
+   "kwAll": [
+    "consistency among",
+    "test cases",
+    "design"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q25": {
+  "question": "Who is responsible for developing the Product Operation Doc, and what is the approach taken to develop it?",
+  "request": {
+   "kwAll": [
+    "document the product operation guide"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q26": {
+  "question": "How is it verified that the Product Operation Doc is the post-test version?",
+  "request": {
+   "kwAll": [
+    "product operation guide",
+    "verify"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q27": {
+  "question": "Who develops the Software User Doc and what is the approach?",
+  "request": {
+   "kwAll": [
+    "develop the software user documentation"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q28": {
+  "question": "How does the team know the Software User Document is ready for use?",
+  "request": {
+   "kwAll": [
+    "software user documentation",
+    "approved by CUS"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q29": {
+  "question": "How does the team know what must be delivered to the customer?",
+  "request": {
+   "kwAny": [
+    "delivery instructions",
+    "deliverables"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q30": {
+  "question": "How does the team communicate that work is ready for delivery?",
+  "request": {
+   "kwAll": [
+    "prepare the delivery"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q31": {
+  "question": "Where are project docs/software stored and how is maintenance handled?",
+  "request": {
+   "kwAny": [
+    "establish the project repository",
+    "add the maintenance documentation"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q32": {
+  "question": "What is the Maintenance Documentation process and where is the latest version?",
+  "request": {
+   "kwAll": [
+    "maintenance documentation"
+   ]
+  },
+  "answeredBy": "tasks"
+ },
+ "Q33": {
+  "question": "What are the methods and criteria for evaluating each Work Product?",
+  "request": {
+   "workProduct": "*each*"
+  },
+  "answeredBy": "workProductCriteria"
+ },
+ "Q34": {
+  "question": "How does the team know where the baseline is stored and how is its use controlled?",
+  "request": {
+   "kwAny": [
+    "version control strategy",
+    "backup",
+    "repository recovery"
+   ]
+  },
+  "answeredBy": "tasks"
+ }
+}

@@ -1,0 +1,3 @@
+*.ttl text eol=lf
+ontology/ISO29110V2_rev20.ttl -text
+*.nt text eol=lf
