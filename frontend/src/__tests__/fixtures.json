@@ -5441,7 +5441,7 @@
    {
     "query": "basePracticeOutcome",
     "group": "G3",
-    "title": "Base Practices, process outcomes and work products (advisor table)",
+    "title": "Base Practices, process outcomes and work products",
     "parameters": [
      "workProduct",
      "topic"

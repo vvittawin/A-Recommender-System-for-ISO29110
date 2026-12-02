@@ -64,7 +64,7 @@ describe('knowledge search by parameters', () => {
       workProduct: 'Project Plan', state: '', kwAll: ['verify'], kwAny: [] }]);
     expect(screen.getByRole('heading', { name: 'G1 Tasks (5 rows)' })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'G2 Tasks and Base Practices that output the work product (3 rows)' })).toBeTruthy();
-    const g3 = screen.getByRole('heading', { name: 'G3 Base Practices, process outcomes and work products (advisor table) (1 row)' }).parentElement;
+    const g3 = screen.getByRole('heading', { name: 'G3 Base Practices, process outcomes and work products (1 row)' }).parentElement;
     expect(within(g3).getByText('PM.BP13')).toBeTruthy();
     expect(within(g3).getByText('PM c)')).toBeTruthy();
     expect(screen.queryByText('SPARQL query')).toBeNull();
